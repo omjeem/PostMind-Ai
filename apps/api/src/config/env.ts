@@ -13,11 +13,10 @@ const envSchema = z
     MODEL_PROVIDER: z.enum(["gemini", "ollama"]).default("gemini"),
 
     // ── Gemini ────────────────────────────────────────────────────────────────
-    // GEMINI_API_KEY is the canonical name; GOOGLE_GENERATIVE_AI_API_KEY is
-    // accepted as an alias for backwards compatibility.
+    // GEMINI_API_KEY is the only key name read for Gemini.
     GEMINI_API_KEY: z.string().optional(),
-    GOOGLE_GENERATIVE_AI_API_KEY: z.string().optional(),
-    GEMINI_MODEL: z.string().default("gemini-2.5-flash"),
+    // Model name comes ONLY from .env — no code default (required for gemini).
+    GEMINI_MODEL: z.string().optional(),
 
     // ── Ollama (Cloud or self-hosted) ────────────────────────────────────────
     // Ollama exposes an OpenAI-compatible endpoint. For Ollama Cloud use
@@ -71,12 +70,20 @@ const envSchema = z
   .superRefine((data, ctx) => {
     // Provider-specific credential checks — only the active provider is enforced.
     if (data.MODEL_PROVIDER === "gemini") {
-      if (!data.GEMINI_API_KEY && !data.GOOGLE_GENERATIVE_AI_API_KEY) {
+      if (!data.GEMINI_API_KEY) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["GEMINI_API_KEY"],
           message:
             "GEMINI_API_KEY is required when MODEL_PROVIDER=gemini (get one free at https://ai.google.dev)",
+        });
+      }
+      if (!data.GEMINI_MODEL) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["GEMINI_MODEL"],
+          message:
+            "GEMINI_MODEL is required when MODEL_PROVIDER=gemini (e.g. gemini-3.5-flash-lite)",
         });
       }
     } else if (data.MODEL_PROVIDER === "ollama") {
