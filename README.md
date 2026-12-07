@@ -128,7 +128,7 @@ MODEL_PROVIDER=gemini
 
 # If MODEL_PROVIDER=gemini
 GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 
 # If MODEL_PROVIDER=ollama (Ollama Cloud shown; for local use http://localhost:11434/v1 and omit the key)
 # OLLAMA_API_KEY=your_ollama_cloud_key
@@ -347,7 +347,7 @@ Interactive Swagger UI available at `http://localhost:5006/api/docs` when the AP
 | `JWT_SECRET` | Yes | 64+ char random hex for JWT signing |
 | `MODEL_PROVIDER` | No | LLM provider: `gemini` (default) or `ollama` |
 | `GEMINI_API_KEY` | If `gemini` | Google Gemini API key ([get free](https://ai.google.dev)) |
-| `GEMINI_MODEL` | No | Gemini model name (default: `gemini-2.5-flash`) |
+| `GEMINI_MODEL` | If `gemini` | Gemini model name, e.g. `gemini-3.5-flash-lite` (no code default) |
 | `OLLAMA_API_KEY` | If `ollama` (cloud) | Ollama Cloud API key ([get one](https://ollama.com/settings/keys)). Not needed for a local server. |
 | `OLLAMA_BASE_URL` | No | Ollama OpenAI-compatible endpoint (default: `https://ollama.com/v1`) |
 | `OLLAMA_MODEL` | No | Ollama model name (default: `gpt-oss:120b`) |

@@ -5,7 +5,7 @@ version: '3.9'
 #
 # Usage (local build):
 #   1. Copy .env.docker.example → .env
-#   2. Fill in MONGODB_URI, JWT_SECRET, GOOGLE_GENERATIVE_AI_API_KEY
+#   2. Fill in MONGODB_URI, JWT_SECRET, GEMINI_API_KEY
 #   3. docker compose up --build
 #
 # Usage (pull from Docker Hub — no build needed):
@@ -32,8 +32,7 @@ services:
       - MODEL_PROVIDER=${MODEL_PROVIDER:-gemini}
       # Gemini (used when MODEL_PROVIDER=gemini)
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
-      - GOOGLE_GENERATIVE_AI_API_KEY=${GOOGLE_GENERATIVE_AI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-}
       # Ollama (used when MODEL_PROVIDER=ollama — Cloud or self-hosted)
       - OLLAMA_API_KEY=${OLLAMA_API_KEY:-}
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-https://ollama.com/v1}

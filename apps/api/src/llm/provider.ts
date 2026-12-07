@@ -5,7 +5,7 @@
  * its model exclusively through `getModel()` / `getJsonModel()`. Switching
  * providers is a pure configuration change in `.env` — no code edits required:
  *
- *   MODEL_PROVIDER=gemini   GEMINI_MODEL=gemini-2.5-flash   GEMINI_API_KEY=...
+ *   MODEL_PROVIDER=gemini   GEMINI_MODEL=gemini-3.5-flash-lite GEMINI_API_KEY=...
  *   MODEL_PROVIDER=ollama   OLLAMA_MODEL=gpt-oss:120b       OLLAMA_API_KEY=...
  *
  * Both providers return an AI-SDK `LanguageModelV2`, so they are fully
@@ -105,12 +105,12 @@ const jsonModeFetch: typeof globalThis.fetch = async (input, init) => {
 };
 
 function buildGemini(json: boolean): ProviderModel {
-  // Accept GEMINI_API_KEY or the GOOGLE_GENERATIVE_AI_API_KEY alias.
   const google = createGoogleGenerativeAI({
-    apiKey: env.GEMINI_API_KEY ?? env.GOOGLE_GENERATIVE_AI_API_KEY,
+    apiKey: env.GEMINI_API_KEY,
     ...(json ? { fetch: jsonModeFetch } : {}),
   });
-  return google(env.GEMINI_MODEL);
+  // Presence is guaranteed by env validation when MODEL_PROVIDER=gemini.
+  return google(env.GEMINI_MODEL!);
 }
 
 // ── Public API ────────────────────────────────────────────────────────────────
@@ -197,5 +197,5 @@ export function getProviderName(): ModelProvider {
 
 /** Human-readable id of the active model — used for analytics/generationMeta. */
 export function getModelId(): string {
-  return env.MODEL_PROVIDER === "ollama" ? env.OLLAMA_MODEL : env.GEMINI_MODEL;
+  return env.MODEL_PROVIDER === "ollama" ? env.OLLAMA_MODEL : env.GEMINI_MODEL!;
 }
